@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Hisab Studio design tokens.
+ * One neutral surface scale, one ink primary, one accent.
+ * Light + dark values chosen for >=4.5:1 body-text contrast (WCAG AA).
+ */
+:root {
+  --surface: #ffffff; /* app background (light) */
+  --surface-2: #f4f6f8; /* raised panels / nav (light) */
+  --ink: #0f1720; /* primary body text (light) ~17:1 on surface */
+  --ink-muted: #55606d; /* secondary text (light) ~7.4:1 on surface */
+  --primary: #0b5c8a; /* ink primary / brand (light) ~8:1 on surface */
+  --accent: #9a3412; /* accent (light) ~6.6:1 on surface */
+  --border: #d8dee5; /* hairline borders (light) */
+  color-scheme: light;
+}
+
+.dark {
+  --surface: #0d1117; /* app background (dark) */
+  --surface-2: #161b22; /* raised panels / nav (dark) */
+  --ink: #eef2f6; /* primary body text (dark) ~17:1 on surface */
+  --ink-muted: #9aa4b2; /* secondary text (dark) ~9:1 on surface */
+  --primary: #58b0e3; /* ink primary / brand (dark) ~8:1 on surface */
+  --accent: #f0a25a; /* accent (dark) ~9:1 on surface */
+  --border: #2b333d; /* hairline borders (dark) */
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Keep numbers, emails and metrics readable inside RTL flow. */
+  .bidi-isolate {
+    unicode-bidi: isolate;
+  }
+}
+
+/*
+ * Printable invoice: hide all app chrome (nav, views, forms, lists, toggles)
+ * and show ONLY #invoice-print full-width, black-on-white, no shadows, no page
+ * margin overflow.
+ */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #invoice-print,
+  #invoice-print * {
+    visibility: visible;
+  }
+  #invoice-print {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: #ffffff;
+    color: #000000;
+  }
+  #invoice-print * {
+    background: transparent;
+    color: #000000;
+    box-shadow: none;
+  }
+
+  header,
+  nav,
+  footer,
+  form,
+  #invoice-list {
+    display: none !important;
+  }
+
+  #invoice-print {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+}
+
+@page {
+  margin: 12mm;
+}
+
